@@ -3,3 +3,9 @@ dist/
 coverage/
 .env*
 package-lock.json
+
+.agents
+.claude
+.windsurf
+
+todo.txt

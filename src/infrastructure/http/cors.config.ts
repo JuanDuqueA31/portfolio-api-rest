@@ -1,4 +1,4 @@
-const cors = require('cors');
+import { cors } from "cors";
 
 const allowedOrigins = [process.env.CORS_FRONT_ORIGIN];
 
