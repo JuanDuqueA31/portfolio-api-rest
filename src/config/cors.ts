@@ -1,4 +1,3 @@
-// src/config/cors.ts
 import type { CorsOptions } from 'cors';
 import type { Env } from './env.js';
 
@@ -9,7 +8,7 @@ export function buildCorsOptions(env: CorsEnv): CorsOptions {
 
   return {
     origin(origin, callback) {
-      // Sin cabecera Origin: peticiones de servidor o de herramientas como curl.
+      
       if (!origin || allowedOrigins.has(origin)) {
         return callback(null, true);
       }

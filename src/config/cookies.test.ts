@@ -1,4 +1,3 @@
-// src/config/cookies.test.ts
 import { describe, it, expect } from 'vitest';
 import { buildCookieConfig, REFRESH_TOKEN_PATH } from './cookies.js';
 
