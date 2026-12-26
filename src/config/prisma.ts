@@ -1,10 +1,10 @@
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../infrastructure/db/generated/prisma/client.js';
 
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
-  throw new Error("DATABASE_URL no está definida");
+  throw new Error('DATABASE_URL no está definida');
 }
 
 const adapter = new PrismaPg({

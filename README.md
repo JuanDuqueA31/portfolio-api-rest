@@ -18,32 +18,32 @@ Concurrencia: protección frente a condiciones de carrera durante las transaccio
 Arquitectura: organización basada en arquitectura hexagonal, principios de Domain-Driven Design (DDD) y separación por capas.
 Tecnologías
 Backend
-Tecnología	Propósito
-Node.js	Entorno de ejecución.
-TypeScript	Lenguaje principal y tipado estático.
-Express 5	Framework para la construcción de la API REST.
-Prisma	ORM para el acceso y gestión de datos.
-PostgreSQL	Base de datos relacional.
-Zod	Validación de datos y esquemas.
+Tecnología Propósito
+Node.js Entorno de ejecución.
+TypeScript Lenguaje principal y tipado estático.
+Express 5 Framework para la construcción de la API REST.
+Prisma ORM para el acceso y gestión de datos.
+PostgreSQL Base de datos relacional.
+Zod Validación de datos y esquemas.
 Seguridad
-Tecnología	Propósito
-JSON Web Token (JWT)	Generación y verificación de tokens firmados.
-Bcrypt	Hashing de contraseñas.
-Cookie Parser	Lectura y procesamiento de cookies.
-Helmet	Protección mediante cabeceras HTTP.
-CORS	Configuración del acceso entre diferentes orígenes.
+Tecnología Propósito
+JSON Web Token (JWT) Generación y verificación de tokens firmados.
+Bcrypt Hashing de contraseñas.
+Cookie Parser Lectura y procesamiento de cookies.
+Helmet Protección mediante cabeceras HTTP.
+CORS Configuración del acceso entre diferentes orígenes.
 Logging y configuración
-Tecnología	Propósito
-Pino	Sistema de logging estructurado.
-Pino HTTP	Registro de solicitudes HTTP.
-Dotenv	Gestión de variables de entorno.
+Tecnología Propósito
+Pino Sistema de logging estructurado.
+Pino HTTP Registro de solicitudes HTTP.
+Dotenv Gestión de variables de entorno.
 Desarrollo y calidad
-Tecnología	Propósito
-Vitest	Framework de pruebas.
-Supertest	Pruebas de integración HTTP.
-ESLint	Análisis estático del código.
-Prettier	Formateo del código.
-TSX	Ejecución de TypeScript durante el desarrollo.
+Tecnología Propósito
+Vitest Framework de pruebas.
+Supertest Pruebas de integración HTTP.
+ESLint Análisis estático del código.
+Prettier Formateo del código.
+TSX Ejecución de TypeScript durante el desarrollo.
 Requisitos previos
 
 Antes de comenzar, asegúrate de tener instalado:
@@ -66,30 +66,35 @@ La aplicación utiliza variables de entorno para gestionar su configuración.
 Crea un archivo .env en la raíz del proyecto tomando como referencia .env.example.
 
 env
+
 # Environment
+
 NODE_ENV=development
 PORT=3000
 
 # CORS
+
 CORS_ORIGIN=http://domain:4200
 
 # Cookies
+
 COOKIE_NAME=sessionId
 COOKIE_SECRET=una_clave_larga_y_aleatoria
 SESSION_MAX_AGE=
 
 # Database
+
 DATABASE_URL=postgresql://postgres:password@localhost:5432/portfolio
 
 Descripción de las variables
-Variable	Descripción
-NODE_ENV	Entorno de ejecución de la aplicación.
-PORT	Puerto en el que se ejecuta el servidor HTTP.
-CORS_ORIGIN	Origen autorizado para realizar solicitudes a la API.
-COOKIE_NAME	Nombre de la cookie utilizada para gestionar la autenticación.
-COOKIE_SECRET	Secreto utilizado por el mecanismo de seguridad de cookies.
-SESSION_MAX_AGE	Duración máxima configurada para la sesión o cookie.
-DATABASE_URL	Cadena de conexión a PostgreSQL.
+Variable Descripción
+NODE_ENV Entorno de ejecución de la aplicación.
+PORT Puerto en el que se ejecuta el servidor HTTP.
+CORS_ORIGIN Origen autorizado para realizar solicitudes a la API.
+COOKIE_NAME Nombre de la cookie utilizada para gestionar la autenticación.
+COOKIE_SECRET Secreto utilizado por el mecanismo de seguridad de cookies.
+SESSION_MAX_AGE Duración máxima configurada para la sesión o cookie.
+DATABASE_URL Cadena de conexión a PostgreSQL.
 
 Importante: los valores del ejemplo son ilustrativos. Debes configurar tus propios secretos y credenciales. No compartas el archivo .env ni subas secretos reales al repositorio.
 
