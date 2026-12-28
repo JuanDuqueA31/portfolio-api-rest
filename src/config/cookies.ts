@@ -16,7 +16,10 @@ export interface CookieConfig {
   clear: { access: CookieOptions; refresh: CookieOptions };
 }
 
-type CookieEnv = Pick<Env, 'NODE_ENV' | 'COOKIE_DOMAIN' | 'ACCESS_TOKEN_TTL_MINUTES' | 'REFRESH_TOKEN_TTL_DAYS'>;
+type CookieEnv = Pick<
+  Env,
+  'NODE_ENV' | 'COOKIE_DOMAIN' | 'ACCESS_TOKEN_TTL_MINUTES' | 'REFRESH_TOKEN_TTL_DAYS'
+>;
 
 export function buildCookieConfig(env: CookieEnv): CookieConfig {
   const base: CookieOptions = {

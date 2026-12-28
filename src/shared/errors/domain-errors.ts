@@ -1,6 +1,21 @@
 import { BaseError } from './base-error.js';
 import { ErrorCode } from './error-codes.js';
 
+export class InternalServerException extends BaseError {
+  constructor(message: string, cause?: unknown, details?: Record<string, unknown>) {
+    super({
+      code: ErrorCode.INTERNAL_SERVER_ERROR,
+      httpStatus: 500,
+      message,
+      severity: 'CRITICAL',
+      isOperational: false,
+      exposeMessage: false,
+      shouldAlert: true,
+      details,
+      cause,
+    });
+  }
+}
 export class BusinessException extends BaseError {
   constructor(
     message: string,

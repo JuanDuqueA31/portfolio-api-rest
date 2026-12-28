@@ -8,7 +8,6 @@ export function buildCorsOptions(env: CorsEnv): CorsOptions {
 
   return {
     origin(origin, callback) {
-      
       if (!origin || allowedOrigins.has(origin)) {
         return callback(null, true);
       }

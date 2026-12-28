@@ -40,7 +40,9 @@ export function createHttpLogger(logger: Logger) {
     genReqId: (req: IncomingMessage, res: ServerResponse) => {
       const incoming = req.headers['x-request-id'];
       const requestId =
-        typeof incoming === 'string' && incoming.length > 0 && incoming.length <= MAX_REQUEST_ID_LENGTH
+        typeof incoming === 'string' &&
+        incoming.length > 0 &&
+        incoming.length <= MAX_REQUEST_ID_LENGTH
           ? incoming
           : randomUUID();
 
