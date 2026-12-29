@@ -19,3 +19,6 @@ README.md
 .windsurf
 
 todo.txt
+
+*.log
+src/infrastructure/db/generated

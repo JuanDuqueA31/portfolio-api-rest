@@ -1,29 +1,38 @@
-FROM node:24-alpine
+
+# ---------- Etapa 1: compilar ----------
+FROM node:24-alpine AS build
 
 WORKDIR /app
 
-# Dependencias
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# Prisma schema
 COPY prisma ./prisma
-
-# Generar Prisma Client
-RUN npx prisma generate
-
-# Configuración TypeScript
+COPY prisma.config.ts ./
 COPY tsconfig.json ./
-
-# Código fuente
 COPY src ./src
 
-# Compilar y ajustar permisos
-RUN npm run build && chown -R node:node /app
+# Prisma necesita una URL para generar el cliente, aunque no se conecte.
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npx prisma generate
 
-# Ejecutar como usuario no privilegiado
+RUN npm run build
+
+# ---------- Etapa 2: ejecutar ----------
+FROM node:24-alpine AS runtime
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY --from=build --chown=node:node /app/dist ./dist
+
 USER node
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://localhost:3000/health || exit 1
+
+CMD ["node", "dist/server.js"]
