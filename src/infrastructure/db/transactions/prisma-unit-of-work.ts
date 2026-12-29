@@ -1,4 +1,3 @@
-
 import type { PrismaClient } from '../generated/prisma/client.js';
 import type { UnitOfWork } from '../../../shared/app/unit-of-work.js';
 import type { PrismaTransactionClient } from '../prisma.client.js';
