@@ -5,11 +5,13 @@ FROM node:24-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+RUN apk add --no-cache python3 make g++
 RUN npm ci
 
 COPY prisma ./prisma
-COPY prisma.config.ts ./
+COPY prisma7.config.ts ./
 COPY tsconfig.json ./
+COPY tsconfig.build.json ./
 COPY src ./src
 
 # Prisma necesita una URL para generar el cliente, aunque no se conecte.
@@ -24,7 +26,9 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 COPY package.json package-lock.json ./
+
 RUN npm ci --omit=dev && npm cache clean --force
+RUN apk add --no-cache python3 make g++
 
 COPY --from=build --chown=node:node /app/dist ./dist
 

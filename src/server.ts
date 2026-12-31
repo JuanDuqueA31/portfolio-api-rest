@@ -1,4 +1,4 @@
-// src/server.ts
+import 'dotenv/config';
 import { buildApplication } from './app.boostrap.js';
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;

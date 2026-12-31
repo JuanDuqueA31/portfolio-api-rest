@@ -1,4 +1,6 @@
-export const logout = async (req, res) => {
+import type { Request, Response } from 'express';
+
+export const logout = async (_req: Request, res: Response) => {
   // Invalidar sesión en la base de datos
 
   res.clearCookie(process.env.COOKIE_NAME || 'sessionId', {
